@@ -1,353 +1,433 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Navodya Ariyarathne | Portfolio</title>
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
 
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
 <body>
 
     <!-- Navigation -->
     <header class="header">
-        <nav class="navbar">
+        <nav class="navbar container">
+            <a href="#home" class="logo">Navodya<span>.</span></a>
 
-            <a href="#home" class="logo">
-                Navodya<span>.</span>
-            </a>
-
-            <button class="menu-toggle" id="menu-toggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false">
-                ☰
-            </button>
-
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#education" class="nav-link">Education</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
 
+            <button class="hamburger" id="hamburger"
+                    aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </nav>
     </header>
 
+    <main>
+        <!-- Home -->
+        <section class="home section" id="home">
+            <div class="container home-container">
+                <div class="home-content">
+                    <p class="intro-text">Hello, I'm</p>
+                    <h1>Navodya <span>Ariyarathne</span></h1>
+                    <h2>ICT Undergraduate</h2>
 
-    <!-- Home Section -->
-    <section class="hero" id="home">
+                    <p class="home-description">
+                        An enthusiastic Information and Communication Technology
+                        undergraduate passionate about technology, software
+                        development, UI/UX design and cybersecurity.
+                    </p>
 
-        <div class="hero-content">
+                    <div class="home-buttons">
+                        <a href="#projects" class="btn primary-btn">View My Work</a>
+                        <a href="Navodya_CV.pdf" class="btn outline-btn" download>
+                            <i class="fas fa-download"></i> Download CV
+                        </a>
+                    </div>
 
-            <p class="welcome-text">WELCOME TO MY PORTFOLIO</p>
-
-            <h1>
-                Hi, I'm <span>Navodya Ariyarathne</span>
-            </h1>
-
-            <h2>
-                I'm a <span id="typing-text"></span>
-                <span class="typing-cursor">|</span>
-            </h2>
-
-            <p class="hero-description">
-                I am an ICT undergraduate passionate about technology,
-                software development, UI/UX design, and cybersecurity.
-                I enjoy learning new technologies and creating
-                solutions to real-world problems.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#projects" class="btn primary-btn">
-                    View My Projects
-                </a>
-
-                <a href="#contact" class="btn secondary-btn">
-                    Contact Me
-                </a>
-
-            </div>
-
-        </div>
-
-        <div class="hero-image">
-
-            <div class="profile-circle">
-                <img src="profile.jpeg" alt="Navodya Ariyarathne">
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- About Section -->
-    <section class="section" id="about">
-
-        <div class="section-heading">
-            <p>GET TO KNOW ME</p>
-            <h2>About <span>Me</span></h2>
-        </div>
-
-        <div class="about-content">
-
-            <p>
-                I am an ICT undergraduate at the University of Vavuniya,
-                Sri Lanka. I am interested in information technology,
-                programming, web development, UI/UX design, and cybersecurity.
-
-                I enjoy developing practical projects, improving
-                my technical skills, and exploring innovative
-                technologies. My goal is to become a skilled
-                IT professional and contribute to meaningful
-                technology solutions.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- Education Section -->
-    <section class="section" id="education">
-
-        <div class="section-heading">
-            <p>MY ACADEMIC BACKGROUND</p>
-            <h2>My <span>Education</span></h2>
-        </div>
-
-        <div class="education-card">
-
-            <h3>Bachelor of Information and Communication Technology Honours</h3>
-
-            <h4>University of Vavuniya</h4>
-
-            <p>Undergraduate Student</p>
-
-            <span>2025 - Present</span>
-
-        </div>
-
-    </section>
-
-
-    <!-- Skills Section -->
-    <section class="section" id="skills">
-
-        <div class="section-heading">
-            <p>WHAT I KNOW</p>
-            <h2>My <span>Skills</span></h2>
-        </div>
-
-        <div class="skills-container">
-
-            <div class="skill-card">
-                <h3><u>Programming</u></h3>
-                <p>Java, Python, C</p>
-            </div>
-
-            <div class="skill-card">
-                <h3><u>Web Development</u></h3>
-                <p>HTML, CSS, JavaScript, PHP</p>
-            </div>
-
-            <div class="skill-card">
-                <h3><u>Database</u></h3>
-                <p>MySQL, SQL</p>
-            </div>
-
-            <div class="skill-card">
-                <h3><u>Tools</u></h3>
-                <p>VS Code, Git, GitHub</p>
-            </div>
-
-            <div class="skill-card">
-                <h3><u>Areas of Interest</u></h3>
-                <p>Cybersecurity</p>
-                <p>UI/UX Design</p>
-                <p>Web Development</p>
-                <p>Software Development</p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- Projects Section -->
-    <section class="section" id="projects">
-
-        <div class="section-heading">
-            <p>MY RECENT WORK</p>
-            <h2>My <span>Projects</span></h2>
-        </div>
-
-        <div class="projects-container">
-
-            <!-- Project 01 -->
-            <div class="project-card">
-
-                <div class="project-icon">01</div>
-
-                <h3>Student Management System</h3>
-
-                <p>
-                    A web-based application developed to manage
-                    student information and attendance records.
-                    It includes student registration, updating,
-                    searching, deleting, and attendance management.
-                </p>
-
-                <div class="project-tech">
-                    <span>PHP</span>
-                    <span>MySQL</span>
-                    <span>HTML</span>
-                    <span>CSS</span>
+                    <div class="social-links">
+                        <a href="https://github.com/nethuariyarathna-cmyk"
+                           target="_blank" rel="noopener" aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/navodya-ariyarathne-b61050319/"
+                           target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="mailto:nethu.ariyarathna@gmail.com"
+                           aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <a href="https://github.com/nethuariyarathna-cmyk/StudentManagementSystem"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="project-link">
-                    View on GitHub →
-                </a>
-
+                <div class="home-image">
+                    <div class="image-circle">
+                        <img src="profile.jpeg" alt="Navodya Ariyarathne">
+                    </div>
+                </div>
             </div>
+        </section>
 
-
-            <!-- Project 02 -->
-            <div class="project-card">
-
-                <div class="project-icon">02</div>
-
-                <h3>2D City Simulation</h3>
-
-                <p>
-                    A Java-based 2D simulation representing
-                    city traffic activities with moving vehicles,
-                    pedestrians, and traffic signal systems.
-                </p>
-
-                <div class="project-tech">
-                    <span>Java</span>
-                    <span>Java Swing</span>
+        <!-- About -->
+        <section class="about section" id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-subtitle">Get to know me</p>
+                    <h2>About <span>Me</span></h2>
                 </div>
 
-                <a href="https://github.com/nethuariyarathna-cmyk/2D-City-Simulation-"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="project-link">
-                    View on GitHub →
-                </a>
-
+                <div class="about-content">
+                    <p>
+                        I am an Information and Communication Technology
+                        undergraduate at the University of Vavuniya, Sri Lanka.
+                        I enjoy learning new technologies and applying my
+                        knowledge to practical projects.
+                    </p>
+                    <p>
+                        My interests include web development, software
+                        development, UI/UX design and cybersecurity. I am
+                        continuously developing my technical, communication
+                        and problem-solving skills through academic work
+                        and independent learning.
+                    </p>
+                </div>
             </div>
+        </section>
 
-
-            <!-- Project 03 -->
-            <div class="project-card">
-
-                <div class="project-icon">03</div>
-
-                <h3>PennyWise - Personal Expense Management System</h3>
-
-                <p>
-                    A web-based personal expense management system
-                    that helps users manage income and expenses,
-                    track transactions, and monitor financial
-                    activities through an interactive dashboard.
-                </p>
-
-                <div class="project-tech">
-                    <span>Python</span>
-                    <span>Django</span>
-                    <span>React</span>
-                    <span>PostgreSQL</span>
+        <!-- Education -->
+        <section class="education section" id="education">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-subtitle">My academic background</p>
+                    <h2>My <span>Education</span></h2>
                 </div>
 
-                <a href="https://github.com/nethuariyarathna-cmyk/PennyWise"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="project-link">
-                    View on GitHub →
-                </a>
-
+                <div class="education-card">
+                    <div class="education-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h3>Bachelor of Information and Communication Technology Honours</h3>
+                        <h4>University of Vavuniya, Sri Lanka</h4>
+                        <p>2025 – Present</p>
+                        <span>Undergraduate</span>
+                    </div>
+                </div>
             </div>
+        </section>
 
-        </div>
+        <!-- Skills -->
+        <section class="skills section" id="skills">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-subtitle">What I can do</p>
+                    <h2>My <span>Skills</span></h2>
+                </div>
 
-    </section>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <i class="fas fa-code"></i>
+                        <h3>Programming</h3>
+                        <p>Java, Python, C</p>
+                    </div>
 
+                    <div class="skill-card">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3>Web Development</h3>
+                        <p>HTML, CSS, JavaScript, PHP</p>
+                    </div>
 
-    <!-- Contact Section -->
-    <section class="section" id="contact">
+                    <div class="skill-card">
+                        <i class="fas fa-database"></i>
+                        <h3>Database</h3>
+                        <p>MySQL, SQL</p>
+                    </div>
 
-        <div class="section-heading">
-            <p>LET'S CONNECT</p>
-            <h2>Contact <span>Me</span></h2>
-        </div>
+                    <div class="skill-card">
+                        <i class="fas fa-tools"></i>
+                        <h3>Tools</h3>
+                        <p>VS Code, Git, GitHub</p>
+                    </div>
+                </div>
 
-        <div class="contact-content">
+                <div class="interest-area">
+                    <h3>Areas of Interest</h3>
+                    <div class="interest-tags">
+                        <span>Cybersecurity</span>
+                        <span>UI/UX Design</span>
+                        <span>Web Development</span>
+                        <span>Software Development</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-            <p>
-                Thank you for visiting my portfolio.
-                Feel free to connect with me for academic
-                and professional opportunities.
+        <!-- Projects -->
+        <section class="projects section" id="projects">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-subtitle">Some things I have worked on</p>
+                    <h2>My <span>Projects</span></h2>
+                </div>
+
+                <div class="projects-grid">
+
+                    <!-- Project 1 -->
+                    <article class="project-card">
+                        <div class="project-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3>Student Management System</h3>
+                            <p>
+                                A web-based application designed to manage
+                                student information and attendance records.
+                                It includes student registration, updating,
+                                searching, deleting and attendance management.
+                            </p>
+
+                            <div class="project-tags">
+                                <span>PHP</span>
+                                <span>MySQL</span>
+                                <span>HTML</span>
+                                <span>CSS</span>
+                            </div>
+
+                            <button class="show-btn"
+                                    type="button"
+                                    data-image="images/student-management.png"
+                                    data-title="Student Management System">
+                                <i class="fas fa-image"></i> Show Screenshot
+                            </button>
+
+                            <a class="project-link"
+                               href="https://github.com/nethuariyarathna-cmyk/StudentManagementSystem"
+                               target="_blank" rel="noopener">
+                                <i class="fab fa-github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-card">
+                        <div class="project-icon">
+                            <i class="fas fa-city"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3>2D City Simulation</h3>
+                            <p>
+                                A Java-based 2D city simulation project
+                                developed using Java Swing and Object-Oriented
+                                Programming concepts. It demonstrates traffic
+                                signal management, vehicle movement and
+                                pedestrian activities.
+                            </p>
+
+                            <div class="project-tags">
+                                <span>Java</span>
+                                <span>Java Swing</span>
+                                <span>OOP</span>
+                            </div>
+
+                            <button class="show-btn"
+                                    type="button"
+                                    data-image="images/city-simulation.png"
+                                    data-title="2D City Simulation">
+                                <i class="fas fa-image"></i> Show Screenshot
+                            </button>
+
+                            <a class="project-link"
+                               href="https://github.com/nethuariyarathna-cmyk/2D-City-Simulation-"
+                               target="_blank" rel="noopener">
+                                <i class="fab fa-github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-card">
+                        <div class="project-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3>PennyWise – Personal Expense Management System</h3>
+                            <p>
+                                A personal finance web application concept
+                                designed to help users manage income and
+                                expenses, organize transactions and understand
+                                their spending.
+                            </p>
+
+                            <div class="project-tags">
+                                <span>Python</span>
+                                <span>Django</span>
+                                <span>React</span>
+                                <span>PostgreSQL</span>
+                            </div>
+
+                            <button class="show-btn"
+                                    type="button"
+                                    data-image="images/pennywise.png"
+                                    data-title="PennyWise">
+                                <i class="fas fa-image"></i> Show Screenshot
+                            </button>
+
+                            <a class="project-link"
+                               href="https://github.com/nethuariyarathna-cmyk/PennyWise"
+                               target="_blank" rel="noopener">
+                                <i class="fab fa-github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="experience section" id="experience">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-subtitle">My journey and activities</p>
+                    <h2>Experience & <span>Activities</span></h2>
+                </div>
+
+                <div class="experience-container">
+                    <div class="experience-card">
+                        <div class="experience-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3>Academic Project Experience</h3>
+                        <p>
+                            Developing practical projects as part of my
+                            university learning experience and applying
+                            programming and problem-solving skills.
+                        </p>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>Independent Learning</h3>
+                        <p>
+                            Continuously learning new technologies and
+                            improving technical knowledge through
+                            self-learning and practice.
+                        </p>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Professional Development</h3>
+                        <p>
+                            Developing communication, teamwork,
+                            time-management and problem-solving skills
+                            through academic and extracurricular activities.
+                        </p>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-icon">
+                            <i class="fas fa-people-group"></i>
+                        </div>
+                        <h3>Director of Administration – Leo Club</h3>
+                        <p>
+                            Serving as the Director of Administration at the
+                            Leo Club, contributing to administrative activities,
+                            event coordination, teamwork and organizational
+                            responsibilities while developing leadership and
+                            communication skills.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact section" id="contact">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-subtitle">Let's connect</p>
+                    <h2>Contact <span>Me</span></h2>
+                </div>
+
+                <p class="contact-description">
+                    Feel free to connect with me through the following platforms.
+                </p>
+
+                <div class="contact-grid">
+                    <a href="mailto:nethu.ariyarathna@gmail.com"
+                       class="contact-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>nethu.ariyarathna@gmail.com</p>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/navodya-ariyarathne-b61050319/"
+                       target="_blank" rel="noopener" class="contact-card">
+                        <i class="fab fa-linkedin"></i>
+                        <h3>LinkedIn</h3>
+                        <p>Visit my profile</p>
+                    </a>
+
+                    <a href="https://github.com/nethuariyarathna-cmyk"
+                       target="_blank" rel="noopener" class="contact-card">
+                        <i class="fab fa-github"></i>
+                        <h3>GitHub</h3>
+                        <p>Explore my repositories</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Screenshot Popup -->
+    <div class="screenshot-modal" id="screenshotModal"
+         aria-hidden="true" role="dialog"
+         aria-modal="true" aria-label="Project screenshot viewer">
+
+        <button class="close-modal" id="closeModal"
+                type="button" aria-label="Close screenshot">&times;</button>
+
+        <div class="modal-content">
+            <h3 id="modalTitle">Project Screenshot</h3>
+            <img id="modalImage" src="" alt="Project screenshot">
+
+            <p id="imageError" class="image-error">
+                Screenshot could not be loaded. Please check the image file path.
             </p>
-
-            <a href="mailto:nethu.ariyarathna@gmail.com" class="btn primary-btn">
-                Send Me an Email
-            </a>
-
-            <a href="./Navodya_CV.pdf" download class="btn secondary-btn">
-                Download My CV
-            </a>
-
-            <div class="social-links">
-
-                <a href="https://github.com/nethuariyarathna-cmyk"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    GitHub
-                </a>
-
-                <a href="https://www.linkedin.com/in/navodya-ariyarathne-b61050319/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    LinkedIn
-                </a>
-
-            </div>
-
         </div>
-
-    </section>
-
+    </div>
 
     <!-- Footer -->
     <footer class="footer">
-
-        <p>
-            © <span id="year"></span> Navodya Ariyarathne.
-            All Rights Reserved.
-        </p>
-
+        <div class="container">
+            <p>© 2026 Navodya Ariyarathne. All Rights Reserved.</p>
+        </div>
     </footer>
 
-
-    <!-- JavaScript -->
     <script src="script.js"></script>
-
 </body>
 </html>
-```

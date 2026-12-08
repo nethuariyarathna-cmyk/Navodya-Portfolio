@@ -1,169 +1,107 @@
 
-// Mobile Navigation
-const menuToggle = document.getElementById("menu-toggle");
-const navMenu = document.getElementById("nav-menu");
-const navLinks = document.querySelectorAll(".nav-link");
+document.addEventListener("DOMContentLoaded", function () {
 
-menuToggle.addEventListener("click", () => {
+    // Mobile navigation
+    const hamburger = document.getElementById("hamburger");
+    const navMenu = document.getElementById("navMenu");
+    const navLinks = document.querySelectorAll(".nav-link");
 
-    navMenu.classList.toggle("active");
+    if (hamburger && navMenu) {
+        hamburger.addEventListener("click", function () {
+            navMenu.classList.toggle("active");
 
-    const isOpen = navMenu.classList.contains("active");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-
-});
-
-// Close mobile menu after clicking a link
-navLinks.forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        navMenu.classList.remove("active");
-
-        menuToggle.textContent = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
-
-    });
-
-});
-
-// Smooth Scrolling
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-
-    link.addEventListener("click", function(event) {
-
-        const target = document.querySelector(
-            this.getAttribute("href")
-        );
-
-        if (target) {
-
-            event.preventDefault();
-
-            target.scrollIntoView({
-                behavior: "smooth"
-            });
-
-        }
-
-    });
-
-});
-
-// Scroll Reveal Animation
-const sections = document.querySelectorAll(".section, .hero");
-
-const observer = new IntersectionObserver((entries) => {
-
-    entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-            entry.target.classList.add("show");
-
-        }
-
-    });
-
-}, {
-    threshold: 0.1
-});
-
-sections.forEach(section => {
-
-    section.classList.add("reveal");
-
-    observer.observe(section);
-
-});
-
-// Active Navigation Link
-window.addEventListener("scroll", () => {
-
-    let currentSection = "";
-
-    document.querySelectorAll("section").forEach(section => {
-
-        const sectionTop = section.offsetTop - 150;
-        const sectionHeight = section.offsetHeight;
-
-        if (
-            window.scrollY >= sectionTop &&
-            window.scrollY < sectionTop + sectionHeight
-        ) {
-            currentSection = section.getAttribute("id");
-        }
-
-    });
-
-    navLinks.forEach(link => {
-
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#" + currentSection) {
-
-            link.classList.add("active");
-
-        }
-
-    });
-
-});
-
-// Automatic Footer Year
-const yearElement = document.getElementById("year");
-
-if (yearElement) {
-
-    yearElement.textContent = new Date().getFullYear();
-
-}
-// Typing Animation
-
-const typingText = document.getElementById("typing-text");
-
-const words = [
-    "ICT Undergraduate",
-    "Aspiring Cybersecurity Professional",
-    "Software Developer"
-];
-
-let wordIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-
-function typeEffect() {
-
-    if (!typingText) return;
-
-    const currentWord = words[wordIndex];
-
-    if (isDeleting) {
-        charIndex--;
-    } else {
-        charIndex++;
+            const isExpanded = navMenu.classList.contains("active");
+            hamburger.setAttribute("aria-expanded", isExpanded);
+        });
     }
 
-    typingText.textContent = currentWord.substring(0, charIndex);
+    // Close mobile menu after clicking a navigation link
+    navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+            navMenu.classList.remove("active");
 
-    let speed = isDeleting ? 45 : 100;
+            if (hamburger) {
+                hamburger.setAttribute("aria-expanded", "false");
+            }
+        });
+    });
 
-    if (!isDeleting && charIndex === currentWord.length) {
+    // Screenshot popup elements
+    const modal = document.getElementById("screenshotModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalTitle = document.getElementById("modalTitle");
+    const closeButton = document.getElementById("closeModal");
+    const imageError = document.getElementById("imageError");
 
-        speed = 1500;
-        isDeleting = true;
+    // Open screenshot popup
+    const screenshotButtons = document.querySelectorAll(".show-btn");
 
-    } else if (isDeleting && charIndex === 0) {
+    screenshotButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
 
-        isDeleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
-        speed = 500;
+            const imagePath = button.getAttribute("data-image");
+            const projectTitle = button.getAttribute("data-title");
 
+            if (!modal || !modalImage) {
+                console.error("Screenshot popup elements were not found.");
+                return;
+            }
+
+            modalTitle.textContent = projectTitle;
+            imageError.classList.remove("show");
+
+            modalImage.style.display = "block";
+            modalImage.src = imagePath;
+
+            modal.classList.add("show");
+            modal.setAttribute("aria-hidden", "false");
+
+            document.body.style.overflow = "hidden";
+        });
+    });
+
+    // Show a message if screenshot cannot be loaded
+    if (modalImage) {
+        modalImage.addEventListener("error", function () {
+            modalImage.style.display = "none";
+            imageError.classList.add("show");
+        });
+
+        modalImage.addEventListener("load", function () {
+            imageError.classList.remove("show");
+            modalImage.style.display = "block";
+        });
     }
 
-    setTimeout(typeEffect, speed);
-}
+    // Close screenshot popup
+    function closeScreenshot() {
+        if (!modal) return;
 
-typeEffect();
+        modal.classList.remove("show");
+        modal.setAttribute("aria-hidden", "true");
+
+        modalImage.src = "";
+        document.body.style.overflow = "";
+    }
+
+    if (closeButton) {
+        closeButton.addEventListener("click", closeScreenshot);
+    }
+
+    // Close when clicking outside the screenshot
+    if (modal) {
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) {
+                closeScreenshot();
+            }
+        });
+    }
+
+    // Close popup using Escape key
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && modal.classList.contains("show")) {
+            closeScreenshot();
+        }
+    });
+
+});
